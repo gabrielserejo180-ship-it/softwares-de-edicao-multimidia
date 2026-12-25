@@ -1,0 +1,5 @@
+"""Junta base.html, desenho.js, app.js e a fonte em um único arquivo: ../estudio-de-videos.html"""
+import base64,pathlib
+d=pathlib.Path(__file__).parent;r=lambda n:(d/n).read_text()
+h=r("base.html").replace("__FONTE__",base64.b64encode((d/"BebasNeue-Bold.otf").read_bytes()).decode()).replace("__DESENHO__",r("desenho.js")).replace("__APP__",r("app.js"))
+(d.parent/"estudio-de-videos.html").write_text(h);print(len(h)//1024,"KB")

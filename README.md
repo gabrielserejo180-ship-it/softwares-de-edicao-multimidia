@@ -23,3 +23,9 @@ O resultado fica em `filme/saida/filme.mp4`.
 | `filme/som.py` | Trilha e efeitos sonoros |
 
 As vozes são sintéticas e não imitam atores nem dubladores. Obra não oficial e sem fins lucrativos; personagens pertencem à Marvel / Disney.
+
+## Estúdio de Vídeos (HTML)
+
+Baixe `estudio-de-videos.html` e abra no Chrome ou no Edge. Você escreve o roteiro, escolhe formato e estilo, cria as vozes e exporta o vídeo, em uma ou várias partes em sequência. As vozes precisam de internet na primeira vez.
+
+O código fica em `estudio/`; `python3 estudio/montar.py` gera o arquivo único.
