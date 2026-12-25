@@ -360,4 +360,4 @@ $('#eCancelar').onclick=()=>{if(EXP){EXP.cancela=true;cancelaVoz=true;$('#eCance
 $('#dExp').addEventListener('cancel',e=>{if(EXP)e.preventDefault()});$('#eOutro').onclick=()=>$('#exportar').onclick();
 window.onbeforeunload=()=>EXP?true:undefined;
 document.addEventListener('keydown',e=>{if(e.code=='Space'&&!e.target.closest('input,textarea,select,button,dialog,a,video')){e.preventDefault();$('#play').click()}});
-(async()=>{$('#menuCena').innerHTML='<option value="">Cenário…</option>'+Object.values(CENARIOS).map(v=>`<option>${v[0].toLowerCase()}</option>`).join('');try{await document.fonts.load('40px "Bebas Neue"')}catch(e){}const g=await ler('projeto');await carregar(g||doModelo('ferida'))})();
+(async()=>{$('#menuCena').innerHTML='<option value="">Cenário…</option>'+Object.values(CENARIOS).map(v=>`<option>${v[0].toLowerCase()}</option>`).join('');try{await Promise.all([document.fonts.load('40px "Bebas Neue"'),document.fonts.load('900 40px "Estudio Pop"')])}catch(e){}const g=await ler('projeto');await carregar(g||doModelo('ferida'))})();
