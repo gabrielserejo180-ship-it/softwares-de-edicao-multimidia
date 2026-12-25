@@ -1,8 +1,8 @@
 /* ===== Estado ===== */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s).replace(/[&<>"']/g,k=>'&#'+k.charCodeAt(0)+';');
 const uid=()=>Math.random().toString(36).slice(2,9);
-const PESSOA={tipo:'humano',cabelo:'curto',corCabelo:'#4a2f1c',pele:'#dba883',olhos:'#4a3020',barba:false,oculos:false,batom:false,crianca:false,roupa:'#3a6ea8',roupa2:'#2a3344',capa:'',simbolo:'nenhum',voz:'cadu',tom:0,ritmo:1.05,efeito:'normal'};
-const PRONTOS={pessoa:['Pessoa comum',{}],heroi:['Herói',{barba:true,corCabelo:'#8a5a32',olhos:'#3a6ea8',roupa:'#274f8f',roupa2:'#1b3463',simbolo:'estrela',tom:-1.5}],guerreiro:['Guerreiro',{cabelo:'longo',corCabelo:'#d9b25c',barba:true,olhos:'#3a6ea8',roupa:'#3c4654',roupa2:'#2b2f38',capa:'#a3202a',voz:'faber',tom:-3,ritmo:1.1,efeito:'eco'}],espia:['Espiã',{cabelo:'tranca',corCabelo:'#e8cf86',pele:'#e6b795',olhos:'#4c7a56',batom:true,roupa:'#30363f',roupa2:'#20242a',tom:4,ritmo:1.12}],mulher:['Mulher',{cabelo:'longo',corCabelo:'#3a2016',batom:true,roupa:'#a84a6a',roupa2:'#33304a',tom:4,ritmo:1.1}],vilao:['Vilão mascarado',{tipo:'mascara',olhos:'#40ff80',roupa:'#2f6b45',roupa2:'#5e6a74',capa:'#1f5234',voz:'jeff',tom:-2.5,ritmo:1.25,efeito:'metal'}],piloto:['Piloto de capacete',{tipo:'capacete',pele:'#dca781',olhos:'#5a4030',roupa:'#9c2430',roupa2:'#25282e',voz:'jeff',tom:1.5}],robo:['Robô',{tipo:'robo',olhos:'#50e0ff',roupa:'#7c8894',roupa2:'#4c5864',voz:'faber',tom:1,efeito:'robo'}],crianca:['Criança',{crianca:true,cabelo:'cacheado',roupa:'#e8a030',roupa2:'#3a5a8a',voz:'jeff',tom:6,ritmo:1.1}],cientista:['Cientista',{oculos:true,cabelo:'cacheado',corCabelo:'#8a8a90',roupa:'#e8edf0',roupa2:'#39424e',simbolo:'gravata',voz:'jeff'}],ancora:['Apresentador',{roupa:'#1e2a48',roupa2:'#1a2030',simbolo:'gravata',voz:'faber'}]};
+const PESSOA={tipo:'humano',cabelo:'curto',corCabelo:'#4a2f1c',pele:'#dba883',olhos:'#4a3020',barba:false,oculos:false,batom:false,crianca:false,roupa:'#3a6ea8',roupa2:'#2a3344',capa:'',curativo:false,especie:'cachorro',simbolo:'nenhum',voz:'cadu',tom:0,ritmo:1.05,efeito:'normal'};
+const PRONTOS={pessoa:['Pessoa comum',{}],heroi:['Herói',{barba:true,corCabelo:'#8a5a32',olhos:'#3a6ea8',roupa:'#274f8f',roupa2:'#1b3463',simbolo:'estrela',tom:-1.5}],guerreiro:['Guerreiro',{cabelo:'longo',corCabelo:'#d9b25c',barba:true,olhos:'#3a6ea8',roupa:'#3c4654',roupa2:'#2b2f38',capa:'#a3202a',voz:'faber',tom:-3,ritmo:1.1,efeito:'eco'}],espia:['Espiã',{cabelo:'tranca',corCabelo:'#e8cf86',pele:'#e6b795',olhos:'#4c7a56',batom:true,roupa:'#30363f',roupa2:'#20242a',tom:4,ritmo:1.12}],mulher:['Mulher',{cabelo:'longo',corCabelo:'#3a2016',batom:true,roupa:'#a84a6a',roupa2:'#33304a',tom:4,ritmo:1.1}],vilao:['Vilão mascarado',{tipo:'mascara',olhos:'#40ff80',roupa:'#2f6b45',roupa2:'#5e6a74',capa:'#1f5234',voz:'jeff',tom:-2.5,ritmo:1.25,efeito:'metal'}],piloto:['Piloto de capacete',{tipo:'capacete',pele:'#dca781',olhos:'#5a4030',roupa:'#9c2430',roupa2:'#25282e',voz:'jeff',tom:1.5}],robo:['Robô',{tipo:'robo',olhos:'#50e0ff',roupa:'#7c8894',roupa2:'#4c5864',voz:'faber',tom:1,efeito:'robo'}],crianca:['Criança',{crianca:true,cabelo:'cacheado',roupa:'#e8a030',roupa2:'#3a5a8a',voz:'jeff',tom:6,ritmo:1.1}],cientista:['Cientista',{oculos:true,cabelo:'cacheado',corCabelo:'#8a8a90',roupa:'#e8edf0',roupa2:'#39424e',simbolo:'gravata',voz:'jeff'}],ancora:['Apresentador',{roupa:'#1e2a48',roupa2:'#1a2030',simbolo:'gravata',voz:'faber'}],cachorro:['Cachorro',{tipo:'animal',especie:'cachorro',corCabelo:'#b9834a',voz:'jeff',tom:1}],gato:['Gato',{tipo:'animal',especie:'gato',corCabelo:'#8a8f9c',olhos:'#6ab04a',voz:'cadu',tom:4}],coelho:['Coelho',{tipo:'animal',especie:'coelho',corCabelo:'#d8d2c8',olhos:'#7a3a3a',voz:'cadu',tom:6}],urso:['Urso',{tipo:'animal',especie:'urso',corCabelo:'#6e4a30',voz:'faber',tom:-3}],leao:['Leão',{tipo:'animal',especie:'leao',corCabelo:'#d9a04a',voz:'faber',tom:-3.5}],macaco:['Macaco',{tipo:'animal',especie:'macaco',corCabelo:'#6a4630',voz:'jeff',tom:3}],raposa:['Raposa',{tipo:'animal',especie:'raposa',corCabelo:'#d8702c',voz:'cadu',tom:3}],passaro:['Pássaro',{tipo:'animal',especie:'passaro',corCabelo:'#3a90d0',voz:'jeff',tom:6}],lagarto:['Lagarto',{tipo:'animal',especie:'lagarto',corCabelo:'#5a9a4a',olhos:'#d8a020',voz:'jeff',tom:-1}]};
 const PRESET=k=>({...PESSOA,...PRONTOS[k][1]});
 const EXEMPLO=[['As duas Terras',`CENA: espaço
 NARRADOR: Restavam duas Terras. E elas estavam caindo uma sobre a outra.
@@ -32,9 +32,125 @@ DESTINO: Por que me poupar?
 STEVE: Porque alguém precisava parar de perder.
 NARRADOR: E, pela primeira vez em muito tempo, o sol nasceu nas duas Terras.
 (todos comemoram)`]];
+const FERIDA=[['Na gente',`CENA: parque de dia
+MENINO: Ai! Caí e cortei o joelho!
+DOUTORA: Calma, seu corpo já começou a trabalhar. Olha só por dentro.
+
+MOSTRA: pele saudável
+NARRADOR: A pele tem camadas. Por fora, a epiderme protege. Logo abaixo, a derme guarda os vasos de sangue.
+
+MOSTRA: corte na pele
+NARRADOR: Quando algo corta a pele, essa barreira se abre e pequenos vasos se rompem.
+
+MOSTRA: sangramento
+NARRADOR: O sangue sai e ajuda a lavar a sujeira. Os vasos se apertam para perder menos sangue.
+
+MOSTRA: coágulo
+NARRADOR: Em poucos minutos, as plaquetas grudam umas nas outras. Uma rede de fibrina segura tudo, seca e vira a casquinha.
+
+MOSTRA: inflamação
+NARRADOR: Nos primeiros dias, as células de defesa chegam para comer bactérias e restos. Por isso o local fica vermelho, quente e inchado.
+
+MOSTRA: reconstrução da pele
+NARRADOR: Depois, o corpo fabrica tecido novo e vasos novos. A pele cresce das bordas para o meio, por baixo da casquinha.
+
+MOSTRA: cicatriz
+NARRADOR: A casquinha cai. Se o corte foi fundo, fica uma cicatriz, que ainda se fortalece durante meses.`],['Nos animais',`CENA: jardim de dia
+CACHORRO: Cortei a pata! Será que comigo é igual?
+DOUTORA: É bem parecido. Cachorros e gatos também formam coágulo, inflamam e refazem a pele.
+
+MOSTRA: inflamação
+NARRADOR: As mesmas células de defesa entram em ação para limpar a ferida.
+
+MOSTRA: nada
+CACHORRO: Então posso lamber bastante?
+DOUTORA: Melhor não. Lamber demais irrita, leva bactérias e atrasa a cura. Por isso existe o colar protetor.
+
+CENA: deserto
+LAGARTO: Eu faço diferente. Se perco a cauda, cresce outra no lugar!
+NARRADOR: A cauda nova do lagarto não é idêntica. Por dentro, ela tem cartilagem no lugar dos ossos.`],['Como cuidar',`CENA: casa
+DOUTORA: Cuidar bem ajuda o corpo a curar mais rápido.
+
+MOSTRA: lista: Lavar as mãos | Lavar com água e sabão | Apertar com pano limpo | Cobrir com curativo | Não arrancar a casquinha
+NARRADOR: Lave as mãos e a ferida, aperte com um pano limpo se sangrar, e cubra. E nada de arrancar a casquinha!
+
+MOSTRA: bactérias
+NARRADOR: Procure atendimento se o corte for fundo, não parar de sangrar, tiver pus, febre ou vermelhidão que aumenta. Pergunte também sobre a vacina do tétano.
+
+MOSTRA: nada
+DOUTORA: E bicho machucado vai ao veterinário. Remédio de gente pode fazer mal a ele.
+(todos comemoram)`]];
+const CORACAO=[['',`CENA: escola
+PROFESSORA: Coloque a mão no peito. Sentiu? É o seu coração trabalhando.
+MOSTRA: coração
+NARRADOR: O coração é um músculo do tamanho aproximado de um punho fechado. Ele bate cerca de cem mil vezes por dia.
+MOSTRA: vaso sanguíneo
+NARRADOR: A cada batida, empurra o sangue pelos vasos. Os glóbulos vermelhos levam oxigênio para o corpo todo.
+MOSTRA: pulmões
+NARRADOR: O sangue passa pelos pulmões, pega oxigênio novo e volta ao coração.
+MOSTRA: nada
+PROFESSORA: E tudo isso acontece sem você precisar pensar!`]];
+const PLANTA=[['',`CENA: fazenda de dia
+VOVÔ: Quer ver uma mágica que leva dias, em poucos segundos?
+MOSTRA: planta nascendo
+NARRADOR: Com água, a semente incha e se abre. Primeiro sai a raiz, que segura a planta e busca água.
+NARRADOR: Depois o caule sobe em direção à luz, e as folhas começam a produzir alimento com a luz do sol.
+MOSTRA: ciclo da água
+NARRADOR: A chuva que rega a terra evapora, vira nuvem e cai de novo.
+MOSTRA: nada
+(todos comemoram)`]];
+const ESPACO=[['',`CENA: espaço
+ROBÔ: Bem-vindo a bordo! Hoje vamos visitar a nossa vizinhança.
+MOSTRA: sistema solar
+NARRADOR: Oito planetas giram em volta do Sol. A Terra é o terceiro e leva um ano para dar uma volta completa.
+MOSTRA: lista: Mercúrio | Vênus | Terra | Marte | Júpiter e Saturno | Urano e Netuno
+NARRADOR: Os quatro primeiros são rochosos. Os quatro últimos são gigantes.`]];
+const TREINO=[['',`CENA: quarto
+LEO (animado): Vou fazer flexão todo dia, por trinta dias!
+(LEO faz flexão)
+LEO (cansado): Dia um. Fiz cinco. Não sinto meus braços.
+(10 dias depois)
+(LEO faz prancha)
+NARRADOR: Os músculos sofrem pequenos danos no treino. No descanso, o corpo repara e os deixa mais fortes.
+(LEO triste)
+LEO (triste): Hoje eu quase desisti.
+(30 dias depois)
+CENA: academia
+(LEO na barra)
+LEO (feliz): Consegui! O segredo era não parar.`]];
+const ACAD=[['',`CENA: academia
+NARRADOR: Existem dois tipos de pessoa na academia.
+(TIAGO e BRUNA na polia)
+TIAGO (brava): Quinze gritos para uma placa só!
+BRUNA: Eu só respiro e faço direito.
+(susto TIAGO)
+NARRADOR: Técnica boa vale mais que barulho.`]];
+const REFLEXAO=[['',`CENA: casa de noite
+NARRADOR: Tem gente que passa anos parada na frente da mesma porta.
+CAIO (triste): E se não tiver nada do outro lado?
+(CAIO senta triste)
+NARRADOR: O medo faz a porta parecer trancada.
+CAIO (pensando): E se ela sempre esteve aberta?
+(CAIO abre a porta)
+NARRADOR: Às vezes, a chave é só dar mais um passo.`]];
+const MONSTRO=[['O segredo',`CENA: escola
+NINA: Oi! Você é novo aqui na cidade?
+DAVI (medo): Sou. E eu tenho um segredo.
+(DAVI vira monstro)
+NINA (medo): Você é um monstro?
+DAVI (triste): O único desta cidade. Ninguém pode saber.`],['A escolha',`CENA: cidade de noite
+NARRADOR: Naquela noite, algo atacou a cidade.
+(explosão)
+NINA (medo): Davi, socorro!
+(DAVI vira monstro)
+(DAVI luta)
+NINA (feliz): Você me salvou. Seu segredo está guardado comigo.`]];
+const pz=(k,o)=>({...PRESET(k),...o});
+const MODELOS={treino:['30 dias de flexão','Treino, vertical, 1 parte','contorno','9:16',TREINO,()=>({LEO:pz('pessoa',{corCabelo:'#17151f',pele:'#dcc0b4',roupa:'#dfe3ee',roupa2:'#2c2c44',voz:'jeff',tom:1})})],academia:['Dois tipos na academia','Humor, vertical, 1 parte','boneco','9:16',ACAD,()=>({TIAGO:pz('pessoa',{roupa:'#e0503a',voz:'jeff',tom:-1}),BRUNA:pz('mulher',{roupa:'#3f86f0',corCabelo:'#e8c060'})})],reflexao:['A porta','Reflexão, vertical, 1 parte','traco','9:16',REFLEXAO,()=>({CAIO:pz('pessoa',{voz:'cadu',tom:0})})],monstro:['O único monstro da cidade','História, vertical, 2 partes','contorno','9:16',MONSTRO,()=>({NINA:pz('mulher',{corCabelo:'#e8b040',roupa:'#2f86b0',crianca:true,tom:5}),DAVI:pz('pessoa',{corCabelo:'#17151f',roupa:'#7a3ab0',crianca:true,voz:'jeff',tom:3})})],ferida:['Como uma ferida se forma e se cura','Em gente e em animais, vertical, 3 partes','contorno','9:16',FERIDA,()=>({MENINO:{...PRESET('crianca'),curativo:false},DOUTORA:{...PRESET('mulher'),roupa:'#e8edf0',oculos:true},CACHORRO:{...PRESET('cachorro'),curativo:true},LAGARTO:PRESET('lagarto')})],coracao:['Como o coração funciona','Corpo humano, 1 parte','educativo','16:9',CORACAO,()=>({})],planta:['Como nasce uma planta','Natureza, vertical, 1 parte','infantil','9:16',PLANTA,()=>({VOVÔ:{...PESSOA,cabelo:'curto',corCabelo:'#c8c8cc',oculos:true,roupa:'#7a8a4a',voz:'faber'}})],espaco:['Viagem pelo sistema solar','Astronomia, 1 parte','neon','16:9',ESPACO,()=>({})],acao:['O último amanhecer','Filme de heróis, 4 partes','cinema','16:9',EXEMPLO,()=>exemplo().pers]};
+function doModelo(k){const[t,,e,f,ps,pe]=MODELOS[k],p=vazio();p.titulo=t;p.estilo=e;p.formato=f;p.partes=ps.map(([nome,texto])=>({id:uid(),nome,tipo:'roteiro',texto}));p.pers=pe();return p}
 const vazio=()=>({titulo:'Meu filme',formato:'16:9',estilo:'cinema',musica:'auto',volMusica:.6,musicaPropria:null,abertura:true,encerramento:true,legendas:true,partes:[{id:uid(),nome:'',tipo:'roteiro',texto:''}],pers:{},imagens:{},gravacoes:{}});
 function exemplo(){const p=vazio();p.titulo='O último amanhecer';p.partes=EXEMPLO.map(([nome,texto])=>({id:uid(),nome,tipo:'roteiro',texto}));p.pers={STEVE:PRESET('heroi'),THOR:PRESET('guerreiro'),YELENA:PRESET('espia'),SCOTT:PRESET('piloto'),DESTINO:PRESET('vilao')};return p}
-let P=exemplo(),ATUAL=0;const IMGS={};
+let P=doModelo('ferida'),ATUAL=0;const IMGS={};
 /* armazenamento local */
 const mem={};let dbp=null;
 const db=()=>dbp||(dbp=new Promise(r=>{try{const q=indexedDB.open('estudio-de-videos',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}}));
@@ -45,15 +161,16 @@ let salvT;function salvar(){clearTimeout(salvT);$('#salvo').textContent='Salvand
 const NARR=/^(narrador|narradora|narração|narracao|voz|off)$/i;
 function pers(n){n=n.toUpperCase();if(P.pers[n]){P.pers[n].nome=n;return P.pers[n]}
  const h=[...n].reduce((a,k)=>(a*31+k.charCodeAt(0))>>>0,7),e=(a,s=0)=>a[(h>>>s)%a.length];let q;
- if(NARR.test(n))q={...PESSOA,voz:'faber',tom:-1,ritmo:1.1};else if(/ROB[ÔO]|ANDROID|M[ÁA]QUINA/.test(n))q=PRESET('robo');else if(/VIL[ÃA]O|SOMBRA|M[ÁA]SCARA/.test(n))q=PRESET('vilao');else if(/MENIN|CRIAN|FILH|BEB[ÊE]/.test(n))q=PRESET('crianca');else if(/REP[ÓO]RTER|APRESENT|[ÂA]NCORA/.test(n))q=PRESET('ancora');else if(/DOUTOR|CIENTISTA|PROFESSOR/.test(n))q=PRESET('cientista');
+ if(NARR.test(n))q={...PESSOA,voz:'faber',tom:-1,ritmo:1.1};else if(/CACHORR|C[ÃA]O\b|CADEL|\bREX\b/.test(n))q=PRESET('cachorro');else if(/\bGAT/.test(n))q=PRESET('gato');else if(/COELH/.test(n))q=PRESET('coelho');else if(/\bURS/.test(n))q=PRESET('urso');else if(/LE[ÃA]O|\bLEOA/.test(n))q=PRESET('leao');else if(/MACAC/.test(n))q=PRESET('macaco');else if(/RAPOS/.test(n))q=PRESET('raposa');else if(/P[ÁA]SSAR|PAPAGAI|ARARA|CORUJA|GALINHA/.test(n))q=PRESET('passaro');else if(/LAGART|JACAR|IGUANA/.test(n))q=PRESET('lagarto');else if(/ROB[ÔO]|ANDROID|M[ÁA]QUINA/.test(n))q=PRESET('robo');else if(/VIL[ÃA]O|SOMBRA|M[ÁA]SCARA/.test(n))q=PRESET('vilao');else if(/MENIN|CRIAN|FILH|BEB[ÊE]/.test(n))q=PRESET('crianca');else if(/REP[ÓO]RTER|APRESENT|[ÂA]NCORA/.test(n))q=PRESET('ancora');else if(/DOUTOR|CIENTISTA|PROFESSOR/.test(n))q=PRESET('cientista');
  else{const f=/A$/.test(n);q={...PESSOA,cabelo:f?e(['longo','tranca','coque','cacheado'],2):e(['curto','cacheado','curto','careca'],2),batom:f,barba:!f&&(h>>>5)%3==0,corCabelo:e(['#2a1a12','#4a2f1c','#8a5a32','#1c1a1c','#a8642c'],4),pele:e(['#f0c8a4','#dba883','#b67c54','#8a5638','#6a4028'],7),roupa:e(['#3a6ea8','#a84a3a','#3f8a5a','#b98a2c','#7a4fa0','#2f8f86'],9),voz:e(['cadu','jeff','faber'],3),tom:f?4:((h>>>6)%4)-2}}
  q.nome=n;P.pers[n]=q;return q}
-const ACOES=[['explosao',/explo|bum\b|detona|bomba/i,3.2],['raio',/raio|trov|rel[âa]mpago/i,2.8],['luta',/lut|batalh|brig|atac|ataque|confront/i,5],['corrida',/corr[ei]|persegu|foge|fug/i,3],['voo',/\bvo[ao]|voando|decola/i,3.2],['magia',/m[áa]gi|feiti|poder|portal/i,3.2],['festa',/comemor|fest|vit[óo]ria|dan[çc]a|celebra/i,3.4],['pausa',/pausa|sil[êe]ncio|espera/i,2]];
+const ACOES=[...ACOES2,['explosao',/explo|bum\b|detona|bomba/i,3.2],['raio',/raio|trov|rel[âa]mpago/i,2.8],['luta',/lut|batalh|brig|atac|ataque|confront/i,5],['corrida',/corr[ei]|persegu|foge|fug/i,3],['voo',/\bvo[ao]|voando|decola/i,3.2],['magia',/m[áa]gi|feiti|poder|portal/i,3.2],['festa',/comemor|fest|vit[óo]ria|dan[çc]a|celebra/i,3.4],['pausa',/pausa|sil[êe]ncio|espera/i,2]];
 const partir=s=>{const f=s.match(/[^.!?…]+[.!?…]*["”']?\s*/g)||[s],o=[];let a='';for(const x of f){if((a+x).length>150&&a){o.push(a.trim());a=x}else a+=x}if(a.trim())o.push(a.trim());return o};
 function lerRoteiro(txt){const o=[];for(let l of txt.split(/\r?\n/)){l=l.replace(/\*\*|__/g,'').trim();if(!l||/^[-=*_]{3,}$/.test(l)||/^parte\s+\d+/i.test(l))continue;let m;
  if((m=l.match(/^(?:#+\s*)?(?:cena|cen[áa]rio|local)\s*\d*\s*[:\-–.]\s*(.+)/i))||(m=l.match(/^#+\s*(.+)/))||(m=l.match(/^((?:INT|EXT)[.\s].+)/i)))o.push({k:'cena',t:m[1]});
+ else if(m=l.match(/^(?:mostra|mostrar|imagem|ilustra[çc][ãa]o)\s*:\s*(.+)/i))o.push({k:'mostra',t:m[1]});
  else if(m=l.match(/^[(\[](.+)[)\]]\.?$/)){const a=ACOES.find(x=>x[1].test(m[1])),n=m[1].match(/(\d+)\s*s/);o.push({k:'acao',t:m[1],a:a?a[0]:'geral',d:n?Math.min(20,+n[1]||1):a?a[2]:2.4})}
- else if((m=l.match(/^([\p{L}\d][\p{L}\d .'\-]{0,26}?)\s*(?:\([^)]*\))?\s*:\s*(.+)$/u))&&m[1].trim().split(/\s+/).length<=3){const t=m[2].replace(/\([^)]*\)/g,'').trim();if(t)for(const s of partir(t))o.push({k:'fala',n:m[1].trim().toUpperCase(),t:s})}
+ else if((m=l.match(/^([\p{L}\d][\p{L}\d .'\-]{0,26}?)\s*(?:\(([^)]*)\))?\s*:\s*(.+)$/u))&&m[1].trim().split(/\s+/).length<=3){const t=m[3].replace(/\([^)]*\)/g,'').trim();if(t)for(const s of partir(t))o.push({k:'fala',n:m[1].trim().toUpperCase(),t:s,s:m[2]||''})}
  else for(const s of partir(l.replace(/\([^)]*\)/g,'')))if(s)o.push({k:'fala',n:'NARRADOR',t:s})}return o}
 const falasDe=p=>p.tipo=='video'?[]:lerRoteiro(p.texto).filter(x=>x.k=='fala');
 const nomes=()=>{const s=new Set;for(const p of P.partes)for(const f of falasDe(p))s.add(f.n);return[...s]};
@@ -61,6 +178,8 @@ const chaveF=(n,t)=>n+'|'+t,chaveV=(n,t)=>{const p=pers(n);return['v1',p.voz,p.t
 const VOZ=new Map;/* chave -> {buf,env} */
 const audioDe=(n,t)=>VOZ.get('g|'+chaveF(n,t))||VOZ.get(chaveV(n,t));
 const emocao=s=>/!/.test(s)?1:/\.\.\.|…|triste|saudade|sinto muito|perd[ie]|morr/i.test(s)?-1:0;
+const SENT=[['triste',/trist|chor|saudade|sinto muito|perdi\b|morreu/i],['brava',/brav|raiva|irrit|furios|chega!|cala a boca/i],['medo',/medo|assust|socorro|cuidado!|monstro/i],['cansado',/cansad|exaust|ofegan|ufa/i],['esforco',/esfor[çc]|\bdor\b|\bai!|do[íi]/i],['feliz',/feliz|alegr|sorr|anima|consegui|oba|obrigad|haha/i],['pensando',/pens|d[úu]vida|curios|ser[áa] que|por que/i]];
+const sentir=(s,t)=>(SENT.find(x=>x[1].test(s))||SENT.find(x=>x[1].test(t))||['normal'])[0];
 function montar(i,o={}){const p=P.partes[i],R=lerRoteiro(p.texto),pl=[];let t=0;const varias=P.partes.length>1,ab=(p.nome||'').trim();
  const cart=(tipo,t1,t2,d)=>{pl.push({tipo,ini:t,fim:t+=d,t1,t2,novaCena:true})};
  if(P.abertura){const pn=varias?`Parte ${i+1}${ab?': '+ab:''}`:ab;cart('titulo',P.titulo||'Sem título',pn,3.8)}
@@ -68,12 +187,13 @@ function montar(i,o={}){const p=P.partes[i],R=lerRoteiro(p.texto),pl=[];let t=0;
  for(const x of R){if(x.k=='cena'){if(b.itens.length||b.nomeada)blocos.push(b);b={cena:lerCenario(x.t,P.imagens),itens:[],nomeada:true}}else b.itens.push(x)}if(b.itens.length||b.nomeada)blocos.push(b);
  const todos=nomes().filter(n=>!NARR.test(n));
  for(const b of blocos){elenco=[];const add=n=>{if(!NARR.test(n)&&!elenco.includes(n)&&elenco.length<6)elenco.push(n)};for(const x of b.itens){if(x.k=='fala')add(x.n);if(x.k=='acao')for(const n of todos)if(x.t.toUpperCase().includes(n))add(n)}const E=elenco.map(pers),so=!E.length;
-  nova=true;ult=null;const pre=!b.itens.length?2.6:b.itens[0].k=='acao'?0:b.itens[0].k=='fala'&&NARR.test(b.itens[0].n)?.5:1.5;if(pre){pl.push({tipo:'plano',acao:'geral',ini:t,fim:t+=pre,cena:b.cena,elenco:E,novaCena:true});nova=false}
-  for(const x of b.itens){const base={ini:t,cena:b.cena,elenco:E,novaCena:nova};nova=false;
-   if(x.k=='acao'){let e=E;const cit=todos.filter(n=>x.t.toUpperCase().includes(n)).sort((a,b)=>x.t.toUpperCase().indexOf(a)-x.t.toUpperCase().indexOf(b)).map(pers);let q=cit[0]||(ult?pers(ult):E[0]);if(cit.length&&!/todos/i.test(x.t))e=x.a=='luta'?cit.concat(E.filter(k=>!cit.includes(k))):cit;else if(/todos/i.test(x.t)&&E.length<2)e=todos.slice(0,6).map(pers);if(!e.length&&x.a!='pausa'&&x.a!='geral'&&x.a!='raio'&&x.a!='explosao'){e=(todos.length?todos.slice(0,4):['HERÓI']).map(n=>todos.length?pers(n):{...PRESET('heroi'),nome:n})}q=q||e[0];pl.push({...base,tipo:'plano',acao:x.a,p:q,elenco:e,fim:t+=x.d});continue}
+  nova=true;ult=null;let ilus=null;const pre=!b.itens.length?2.6:b.itens[0].k!='fala'?0:b.itens[0].k=='fala'&&NARR.test(b.itens[0].n)?.5:1.5;if(pre){pl.push({tipo:'plano',acao:'geral',ini:t,fim:t+=pre,cena:b.cena,elenco:E,novaCena:true});nova=false}
+  for(let j=0;j<b.itens.length;j++){const x=b.itens[j];if(x.k=='mostra'){ilus=lerIlustra(x.t,P.imagens);if(ilus){ilus.ini=t;nova=true;const s=b.itens[j+1];if(!s||s.k!='fala'){pl.push({ini:t,fim:t+=ilus.k=='lista'?1.5+ilus.itens.length:5,cena:b.cena,elenco:E,novaCena:true,tipo:'ilus',ilus,acao:'geral'});nova=false}}continue}
+   const base={ini:t,cena:b.cena,elenco:E,novaCena:nova};nova=false;
+   if(x.k=='acao'){ilus=null;let e=E;const cit=todos.filter(n=>x.t.toUpperCase().includes(n)).sort((a,b)=>x.t.toUpperCase().indexOf(a)-x.t.toUpperCase().indexOf(b)).map(pers);let q=cit[0]||(ult?pers(ult):E[0]);if(cit.length&&!/todos/i.test(x.t))e=x.a=='luta'?cit.concat(E.filter(k=>!cit.includes(k))):cit;else if(/todos/i.test(x.t)&&E.length<2)e=todos.slice(0,6).map(pers);if(!e.length&&x.a!='pausa'&&x.a!='salto'&&x.a!='geral'&&x.a!='raio'&&x.a!='explosao'){e=(todos.length?todos.slice(0,4):['HERÓI']).map(n=>todos.length?pers(n):{...PRESET('heroi'),nome:n})}q=q||e[0];pl.push({...base,tipo:'plano',acao:x.a,tacao:x.t,p:q,elenco:e,fim:t+=x.d});continue}
    const a=audioDe(x.n,x.t),nar=NARR.test(x.n),d=a?a.buf.duration:Math.max(1.1,x.t.length/14.5+.35),q=pers(x.n);seq=ult==x.n?seq+1:0;const lado=E.indexOf(q)%2?-1:1;
-   const sh={...base,texto:x.t,narrador:nar,p:q,fala:d,n:x.n,audio:a,emo:emocao(x.t),lado,fim:t+=d+.42};sh.boca=a?u=>a.env[Math.floor(u*24)]||0:u=>u<d?Math.abs(sin(u*11)*sin(u*4.3+1))*.7:0;
-   sh.tipo=nar||(seq%3==2&&E.length>1)?'plano':'fala';sh.acao='geral';pl.push(sh);ult=nar?ult:x.n}
+   const sh={...base,texto:x.t,narrador:nar,p:q,fala:d,n:x.n,audio:a,emo:emocao(x.t),sent:sentir(x.s||'',x.t),lado,fim:t+=d+.42};sh.boca=a?u=>a.env[Math.floor(u*24)]||0:u=>u<d?Math.abs(sin(u*11)*sin(u*4.3+1))*.7:0;
+   sh.tipo=nar||(seq%3==2&&E.length>1)?'plano':'fala';sh.acao='geral';if(ilus){sh.tipo='ilus';sh.ilus=ilus}pl.push(sh);ult=nar?ult:x.n}
   t+=.0}
  const ultPlano=pl[pl.length-1];if(ultPlano&&ultPlano.tipo!='titulo'){ultPlano.fim+=.7;t+=.7}
  if(P.encerramento&&!(o.completo&&i<P.partes.length-1)){i<P.partes.length-1?cart('fim','Continua…',`Na parte ${i+2}`,3):cart('fim','Fim',P.titulo,3.6)}
@@ -110,7 +230,12 @@ function compor(x,out,dur,k){const[,bpm,ac,timbre,bat,tm]=MUS[k],B=60/bpm,comp=B
   if(timbre!='macio'&&timbre!='escuro')for(let j=0;j<8;j++)nota(x,out,hz([0,7,12,7,m?15:16,7,12,7][j]+r+12),t+j*B/2,B*.42,.045,timbre=='serra'?'sawtooth':'triangle',.008,2400);if(timbre=='macio')for(let j=0;j<4;j++)nota(x,out,hz(ch[[0,1,2,1][j]]+0),t+j*B,B*1.6,.05,'sine',.01);
   if(bat=='bate')for(const[j,v]of[[0,.5],[1.5,.3],[2,.42],[3,.3],[3.5,.36]])tambor(x,out,t+j*B,v*.7,95,.4);if(bat=='pulso'){tambor(x,out,t,.4,70,.5);tambor(x,out,t+B*.4,.28,65,.5)}if(bat=='leve')for(let j=0;j<4;j++){if(j%2)golpe(x,out,t+j*B,.09,.1,2500,9000);else tambor(x,out,t+j*B,.26,120,.2)}if(bat=='danca')for(let j=0;j<4;j++){tambor(x,out,t+j*B,.5,130,.24);golpe(x,out,t+(j+.5)*B,.05,.07,6000,14000);if(j%2)golpe(x,out,t+j*B,.13,.13,1200,8000)}
   if(tm&&(i%4<2||tm=='lento')){const e=m?[0,3,7,5]:[0,4,7,5];[[0,1.5],[1.5,.5],[2,1],[3,1]].forEach(([a,d],j)=>nota(x,out,hz(r+24+e[j]),t+a*B,d*B*.95,.055,tm=='lento'?'sine':'triangle',.03,3000))}}}
-function efeito(x,out,k,t,d){if(k=='explosao')for(const[a,v]of[[.45,1],[.9,.55]]){tambor(x,out,t+a,v,90,1.6);golpe(x,out,t+a,2.2,v*.8,30,1100)}
+function efeito(x,out,k,t,d){if(k=='treino')for(let a=.3;a<d-.3;a+=1.43){sopro(x,out,t+a,.45,.35,200,900);golpe(x,out,t+a+.6,.08,.3,300,2500)}
+ if(k=='salto'){sopro(x,out,t,.5,.9,400,3500);nota(x,out,hz(76),t+.25,1.2,.12,'sine',.01);nota(x,out,hz(83),t+.37,1.2,.1,'sine',.01)}
+ if(k=='porta'){for(let i=0;i<7;i++){tambor(x,out,t+i*.24,.25,100,.08)}for(let i=0;i<9;i++)nota(x,out,190+i*22+(i%2)*30,t+2+i*.12,.13,.05,'sawtooth',.01,1400);for(let i=0;i<4;i++)nota(x,out,hz(72+[0,4,7,12][i]),t+2.7+i*.1,1.2,.06,'sine',.02)}
+ if(k=='monstro'){nota(x,out,hz(34),t,1.1,.2,'sawtooth',.9,500);tambor(x,out,t+1.1,1.1,90,1.4);golpe(x,out,t+1.1,2.4,.6,60,1400);for(let i=0;i<10;i++)nota(x,out,50+Math.random()*30,t+1.2+i*.26,.3,.16,'sawtooth',.03,900)}
+ if(k=='susto'){for(const f of[62,63,69,75])nota(x,out,hz(f+12),t,1.3,.09,'sawtooth',.005,4500);tambor(x,out,t,1,120,.8)}
+ if(k=='triste')golpe(x,out,t,d,.12,900,5000);if(k=='caminha')for(let a=0;a<d;a+=.52)tambor(x,out,t+a,.28,95,.1);if(k=='explosao')for(const[a,v]of[[.45,1],[.9,.55]]){tambor(x,out,t+a,v,90,1.6);golpe(x,out,t+a,2.2,v*.8,30,1100)}
  if(k=='raio')for(let a=0;a<d-.3;a+=1/1.7){golpe(x,out,t+a,.25,.35,900,9000);golpe(x,out,t+a+.05,1.4,.7,30,350)}
  if(k=='corrida')for(let a=0;a<d;a+=.17){tambor(x,out,t+a,.28,85,.1);golpe(x,out,t+a,.05,.12,200,1800)}
  if(k=='luta'){sopro(x,out,t,.8,.5);for(let a=.95;a<d*.62;a+=.314){golpe(x,out,t+a,.13,.5,200,4000);tambor(x,out,t+a,.4,120,.15)}const b=t+d*.62;for(const[f,v]of[[95,.1],[142,.07],[191,.06]])nota(x,out,f,b,d*.36,v,'sawtooth',.05,2600);sopro(x,out,b,d*.36,.5,900,4000)}
@@ -138,7 +263,7 @@ const botaoPlay=()=>{$('#play').textContent=TOC?'Pausar':'Assistir'};
 function marcador(){const f=SEQ.dur?POS/SEQ.dur:0;$('#agulha').style.left=f*100+'%';$('#relogio').textContent=`${tempo(POS)} / ${tempo(SEQ.dur)}`}
 const VERTUDO=()=>$('#verTudo').checked&&P.partes.length>1;
 let refT;function atualizar(ja){clearTimeout(refT);const f=()=>{parar();EST=P.estilo;SEQ=sequencia(VERTUDO()?P.partes.map((_,i)=>i):[ATUAL],VERTUDO());POS=Math.min(POS,Math.max(0,SEQ.dur-.01));tamanho();if(!POS&&SEQ.dur){const p=SEQ.itens[0];POS=0;desenhar(p.p.tipo=='video'?0:Math.min(P.abertura?1.9:.8,SEQ.dur-.01))}else desenhar(POS);faixa();marcador();avisoVoz()};ja?f():refT=setTimeout(f,350)}
-function faixa(){const c0=['#e2553d','#2f7f86','#c98a1b','#5b62b5','#4f8a4c','#a34a7a'];let h='',k=-1;for(const it of SEQ.itens){if(it.p.tipo=='video'){h+=`<button class="pl v" style="flex:${it.tl.dur}" data-t="${it.ini}" title="Vídeo pronto">▶</button>`;continue}for(const s of it.tl.planos){if(s.novaCena)k++;const n=s.tipo=='titulo'?'Abertura':s.tipo=='fim'?'Encerramento':s.texto?`${s.n}: ${s.texto}`:s.acao=='geral'?'Cenário':'Ação';h+=`<button class="pl ${s.texto?'':'a'}" style="flex:${s.fim-s.ini};background:${s.cena?c0[k%6]:'#59606e'}" data-t="${(it.ini+s.ini+.01).toFixed(2)}" title="${esc(n)}" aria-label="${esc(n)}"></button>`}}$('#planos').innerHTML=h}
+function faixa(){const c0=['#e2553d','#2f7f86','#c98a1b','#5b62b5','#4f8a4c','#a34a7a'];let h='',k=-1;for(const it of SEQ.itens){if(it.p.tipo=='video'){h+=`<button class="pl v" style="flex:${it.tl.dur}" data-t="${it.ini}" title="Vídeo pronto">▶</button>`;continue}for(const s of it.tl.planos){if(s.novaCena)k++;const n=s.tipo=='titulo'?'Abertura':s.tipo=='fim'?'Encerramento':s.texto?`${s.n}: ${s.texto}`:s.tipo=='ilus'?'Ilustração':s.acao=='geral'?'Cenário':'Ação';h+=`<button class="pl ${s.texto?'':'a'}" style="flex:${s.fim-s.ini};background:${s.cena?c0[k%6]:'#59606e'}" data-t="${(it.ini+s.ini+.01).toFixed(2)}" title="${esc(n)}" aria-label="${esc(n)}"></button>`}}$('#planos').innerHTML=h}
 function avisoVoz(){const n=faltam(VERTUDO()?P.partes.map((_,i)=>i):[ATUAL]).length;$('#avisoVoz').hidden=!n||gerando;$('#nVoz').textContent=n==1?'1 fala ainda está sem voz.':`${n} falas ainda estão sem voz.`}
 /* ===== Interface ===== */
 function abas(){$('#partes').innerHTML=P.partes.map((p,i)=>`<button role="tab" aria-selected="${i==ATUAL}" data-i="${i}"><b>Parte ${i+1}</b><span>${esc(p.nome||(p.tipo=='video'?'Vídeo pronto':'Sem nome'))}</span></button>`).join('')+'<button id="nova" class="mais">+ Nova parte</button>'}
@@ -152,8 +277,8 @@ const pers2=n=>({...PRESET('heroi'),nome:n});
 const sel=(k,v,o)=>`<select data-k="${k}">${o.map(([a,b])=>`<option value="${a}" ${a==v?'selected':''}>${b}</option>`).join('')}</select>`;
 function elencoUI(){const l=nomes().filter(n=>!NARR.test(n)),na=nomes().filter(n=>NARR.test(n));const box=$('#elenco');if(!l.length&&!na.length){box.innerHTML='<p class="vazio">Os personagens aparecem aqui quando você escrever falas no roteiro, como “ANA: Olá!”.</p>';return}
  const cp=(k,v,r)=>`<label class="c">${r}<input type="color" data-k="${k}" value="${v||'#a3202a'}"></label>`,ck=(k,v,r)=>`<label class="k"><input type="checkbox" data-k="${k}" ${v?'checked':''}>${r}</label>`;
- box.innerHTML=[...l,...na].map(n=>{const p=pers(n),nar=NARR.test(n),h=p.tipo=='humano';return`<article data-n="${esc(n)}">${nar?'':'<canvas width="240" height="240" aria-hidden="true"></canvas>'}<div class="campos"><h3>${esc(nomeBonito(n))}</h3>${nar?'<p class="nota">Só a voz aparece no vídeo.</p>':`<div class="lin"><label>Modelo<select data-pronto><option value="">Escolher modelo pronto…</option>${Object.entries(PRONTOS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}</select></label><label>Tipo${sel('tipo',p.tipo,[['humano','Rosto normal'],['mascara','Máscara'],['capacete','Capacete'],['robo','Robô']])}</label>${h?`<label>Cabelo${sel('cabelo',p.cabelo,[['curto','Curto'],['longo','Longo'],['tranca','Trança'],['coque','Coque'],['cacheado','Cacheado'],['careca','Careca']])}</label>`:''}<label>Símbolo${sel('simbolo',p.simbolo,[['nenhum','Nenhum'],['estrela','Estrela'],['raio','Raio'],['coracao','Coração'],['gravata','Terno e gravata']])}</label></div><div class="lin">${h||p.tipo=='capacete'?cp('pele',p.pele,'Pele'):''}${h?cp('corCabelo',p.corCabelo,'Cabelo'):''}${cp('olhos',p.olhos,'Olhos')}${cp('roupa',p.roupa,'Roupa')}${cp('roupa2',p.roupa2,'Calça')}${p.capa?cp('capa',p.capa,'Capa'):''}</div><div class="lin">${h?ck('barba',p.barba,'Barba')+ck('oculos',p.oculos,'Óculos')+ck('batom',p.batom,'Maquiagem'):''}${ck('temCapa',p.capa,'Capa')}${ck('crianca',p.crianca,'Criança')}</div>`}<div class="lin"><label>Voz${sel('voz',p.voz,[...Object.entries(VOZES),['nenhuma','Sem voz']])}</label><label>Efeito${sel('efeito',p.efeito,[['normal','Nenhum'],['eco','Eco'],['metal','Metálica'],['robo','Robô'],['radio','Rádio']])}</label><label>Tom<input type="range" data-k="tom" min="-6" max="8" step=".5" value="${p.tom}"></label><label>Velocidade<input type="range" data-k="ritmo" min=".7" max="1.5" step=".05" value="${p.ritmo}" style="direction:rtl"></label></div></div></article>`}).join('');$$('#elenco article').forEach(retrato);EST=P.estilo}
-function retrato(a){const k=a.querySelector('canvas');if(!k)return;const x=k.getContext('2d'),e=EST;c=x;W=720;H=720;EST='shorts';x.setTransform(k.width/720,0,0,k.height/720,0,0);x.fillStyle='#d5dae2';x.fillRect(0,0,720,720);rosto(pers(a.dataset.n),1,.2,{luz:'#fff0d8',x:360,y:335,s:1.5});EST=e}
+ box.innerHTML=[...l,...na].map(n=>{const p=pers(n),nar=NARR.test(n),h=p.tipo=='humano';return`<article data-n="${esc(n)}">${nar?'':'<canvas width="240" height="240" aria-hidden="true"></canvas>'}<div class="campos"><h3>${esc(nomeBonito(n))}</h3>${nar?'<p class="nota">Só a voz aparece no vídeo.</p>':`<div class="lin"><label>Modelo<select data-pronto><option value="">Escolher modelo pronto…</option>${Object.entries(PRONTOS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}</select></label><label>Tipo${sel('tipo',p.tipo,[['humano','Pessoa'],['animal','Animal'],['mascara','Máscara'],['capacete','Capacete'],['robo','Robô']])}</label>${p.tipo=='animal'?`<label>Bicho${sel('especie',p.especie,Object.entries(ESPECIES))}</label>`:''}${h?`<label>Cabelo${sel('cabelo',p.cabelo,[['curto','Curto'],['longo','Longo'],['tranca','Trança'],['coque','Coque'],['cacheado','Cacheado'],['careca','Careca']])}</label>`:''}${p.tipo=='animal'?'':`<label>Símbolo${sel('simbolo',p.simbolo,[['nenhum','Nenhum'],['estrela','Estrela'],['raio','Raio'],['coracao','Coração'],['gravata','Terno e gravata']])}</label>`}</div><div class="lin">${h||p.tipo=='capacete'?cp('pele',p.pele,'Pele'):''}${h||p.tipo=='animal'?cp('corCabelo',p.corCabelo,h?'Cabelo':'Pelo'):''}${cp('olhos',p.olhos,'Olhos')}${p.tipo=='animal'?'':cp('roupa',p.roupa,'Roupa')+cp('roupa2',p.roupa2,'Calça')}${p.capa&&p.tipo!='animal'?cp('capa',p.capa,'Capa'):''}</div><div class="lin">${h?ck('barba',p.barba,'Barba')+ck('oculos',p.oculos,'Óculos')+ck('batom',p.batom,'Maquiagem'):''}${p.tipo=='animal'?'':ck('temCapa',p.capa,'Capa')}${ck('crianca',p.crianca,p.tipo=='animal'?'Filhote':'Criança')}${p.tipo=='humano'||p.tipo=='animal'?ck('curativo',p.curativo,'Curativo'):''}</div>`}<div class="lin"><label>Voz${sel('voz',p.voz,[...Object.entries(VOZES),['nenhuma','Sem voz']])}</label><label>Efeito${sel('efeito',p.efeito,[['normal','Nenhum'],['eco','Eco'],['metal','Metálica'],['robo','Robô'],['radio','Rádio']])}</label><label>Tom<input type="range" data-k="tom" min="-6" max="8" step=".5" value="${p.tom}"></label><label>Velocidade<input type="range" data-k="ritmo" min=".7" max="1.5" step=".05" value="${p.ritmo}" style="direction:rtl"></label></div></div></article>`}).join('');$$('#elenco article').forEach(retrato);EST=P.estilo}
+function retrato(a){const k=a.querySelector('canvas');if(!k)return;const x=k.getContext('2d'),e=EST;c=x;W=720;H=720;EST='shorts';x.setTransform(k.width/720,0,0,k.height/720,0,0);x.fillStyle='#d5dae2';x.fillRect(0,0,720,720);const TK=['boneco','traco','contorno'].includes(P.estilo);if(TK){EST=P.estilo;MODO='';ret(0,0,720,720,EST=='traco'?'#000000':EST=='boneco'?'#33496e':'#8fb4d0');const q=pers(a.dataset.n);q.tipo=='animal'?rosto(q,1,.2,{x:360,y:360,s:1.6}):boneco(q,360,1110,q.crianca?6.2:4.6,1,{});}else rosto(pers(a.dataset.n),1,.2,{luz:'#fff0d8',x:360,y:335,s:1.5});EST=e}
 function listaVozes(){const p=P.partes[ATUAL],l=falasDe(p);$('#falas').innerHTML=l.length?l.map((f,i)=>{const g=VOZ.has('g|'+chaveF(f.n,f.t)),v=audioDe(f.n,f.t);return`<li data-i="${i}"><div><b>${esc(nomeBonito(f.n))}</b><p>${esc(f.t)}</p></div><span class="st ${v?'ok':''}">${g?'Sua gravação':v?'Voz pronta':'Sem voz'}</span><div class="bt"><button data-a="ouvir" ${v?'':'disabled'}>Ouvir</button><button data-a="gravar">Gravar</button><label class="btn">Enviar áudio<input type="file" accept="audio/*" hidden></label>${g?'<button data-a="tirar">Remover gravação</button>':''}</div></li>`}).join(''):'<li class="vazio">Esta parte ainda não tem falas.</li>'}
 function imagensUI(){$('#imgs').innerHTML=Object.keys(P.imagens).map(n=>`<li><code>CENA: ${esc(n)}</code><button data-x="${esc(n)}">Remover</button></li>`).join('')}
 async function carregarImgs(){for(const k in IMGS)delete IMGS[k];for(const k in P.imagens)try{IMGS[k]=await createImageBitmap(P.imagens[k])}catch(e){}}
@@ -197,8 +322,23 @@ const b64=b=>new Promise(r=>{const f=new FileReader;f.onload=()=>r(f.result);f.r
 function baixarArq(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
 const arqNome=s=>(s||'video').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||'video';
 $('#baixarProj').onclick=async()=>{const o={...P,versao:1,imagens:{},gravacoes:{}};for(const k of['imagens','gravacoes'])for(const n in P[k])o[k][n]=await b64(P[k][n]);o.musicaPropria=P.musicaPropria?await b64(P.musicaPropria):null;const v=P.partes.some(p=>p.tipo=='video');o.partes=P.partes.filter(p=>p.tipo!='video');if(!o.partes.length)o.partes=vazio().partes;baixarArq(new Blob([JSON.stringify(o)],{type:'application/json'}),arqNome(P.titulo)+'.projeto.json');$('#dProj').close();if(v)avisar('Projeto baixado. Vídeos prontos não vão no arquivo.')};
-$('#abrirProj').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());if(!Array.isArray(o.partes)||!o.partes.length||!FORMATOS[o.formato]||!ESTILOS[o.estilo])throw 0;for(const k of['imagens','gravacoes'])for(const n in o[k]||{})o[k][n]=await deB64(o[k][n]);if(o.musicaPropria)o.musicaPropria=await deB64(o.musicaPropria);o.pers=o.pers||{};const hexa=/^#[0-9a-f]{6}$/i;for(const n in o.pers){const q={...PESSOA,...o.pers[n]};for(const k of['pele','corCabelo','olhos','roupa','roupa2'])if(!hexa.test(q[k]))q[k]=PESSOA[k];if(q.capa&&!hexa.test(q.capa))q.capa='';q.tom=+q.tom||0;q.ritmo=+q.ritmo||1;if(!VOZES[q.voz]&&q.voz!='nenhuma')q.voz='cadu';o.pers[n]=q}$('#dProj').close();await carregar(o)}catch(x){avisar('Esse arquivo não é um projeto válido.')}};
-$('#novoProj').onclick=()=>{if(confirm('Começar um projeto novo? O atual será substituído. Baixe-o antes se quiser guardar.')){$('#dProj').close();carregar(vazio())}};$('#exProj').onclick=()=>{if(confirm('Abrir o exemplo? O projeto atual será substituído.')){$('#dProj').close();carregar(exemplo())}};
+$('#abrirProj').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());if(!Array.isArray(o.partes)||!o.partes.length||!FORMATOS[o.formato]||!ESTILOS[o.estilo])throw 0;for(const k of['imagens','gravacoes'])for(const n in o[k]||{})o[k][n]=await deB64(o[k][n]);if(o.musicaPropria)o.musicaPropria=await deB64(o.musicaPropria);o.pers=o.pers||{};const hexa=/^#[0-9a-f]{6}$/i;for(const n in o.pers){const q={...PESSOA,...o.pers[n]};if(!ESPECIES[q.especie])q.especie='cachorro';for(const k of['pele','corCabelo','olhos','roupa','roupa2'])if(!hexa.test(q[k]))q[k]=PESSOA[k];if(q.capa&&!hexa.test(q.capa))q.capa='';q.tom=+q.tom||0;q.ritmo=+q.ritmo||1;if(!VOZES[q.voz]&&q.voz!='nenhuma')q.voz='cadu';o.pers[n]=q}$('#dProj').close();await carregar(o)}catch(x){avisar('Esse arquivo não é um projeto válido.')}};
+$('#novoProj').onclick=()=>{if(confirm('Começar um projeto novo? O atual será substituído. Baixe-o antes se quiser guardar.')){$('#dProj').close();carregar(vazio())}};$('#listaMod').innerHTML=Object.entries(MODELOS).map(([k,v])=>`<button data-m="${k}"><b>${v[0]}</b><small>${v[1]}</small></button>`).join('');$('#listaMod').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(P.partes.some(p=>(p.texto||'').trim()||p.video)&&!confirm('Abrir este modelo? O projeto atual será substituído.'))return;$('#dMod').close();carregar(doModelo(b.dataset.m))};$('#modelos').onclick=()=>$('#dMod').showModal();
+const pedidoIA=()=>`Escreva um roteiro de vídeo em português do Brasil sobre: ${$('#tema').value.trim()||'[seu tema]'}.
+Use informações corretas, frases curtas e linguagem simples. Responda só com o roteiro, neste formato, uma instrução por linha:
+PARTE 1: nome da parte (use mais partes se o tema pedir)
+CENA: lugar e hora (lugares: ${Object.values(CENARIOS).map(v=>v[0].toLowerCase()).join(', ')})
+NOME: fala do personagem (animais podem falar: ${Object.values(ESPECIES).join(', ').toLowerCase()})
+NARRADOR: narração
+MOSTRA: ilustração, que fica na tela durante as falas seguintes (opções: ${ILUS.map(v=>v[1].toLowerCase()).join(', ')})
+MOSTRA: lista: item | item | item
+MOSTRA: texto: frase curta em destaque
+MOSTRA: nada (volta para os personagens)
+NOME (triste, bravo, feliz, medo, cansado ou pensando): fala com emoção
+(ação entre parênteses: faz flexão, prancha, agachamento, polia, barra, caminha, abre a porta, senta triste, leva susto, vira monstro, 30 dias depois, corre, luta, explosão, raios, voa, magia, todos comemoram, pausa 2s)`;
+$('#copiarIA').onclick=async()=>{const t=pedidoIA(),x=$('#textoIA');x.hidden=false;x.value=t;try{await navigator.clipboard.writeText(t);avisar('Pedido copiado. Cole no Claude ou em outra IA.')}catch(e){x.focus();x.select();avisar('Selecione e copie o texto.')}};$('#menuIlus').innerHTML='<option value="">Ilustração…</option>'+ILUS.map(v=>`<option>${v[1].toLowerCase()}</option>`).join('')+'<option value="lista: primeiro | segundo | terceiro">lista de itens</option><option value="texto: Escreva aqui">texto em destaque</option><option value="nada">voltar aos personagens</option>';
+$('#menuAcao').innerHTML='<option value="">Ação…</option>'+[['Treino',['faz flexão','faz prancha','faz agachamento','faz abdominal','polia','barra fixa','rosca com halter']],['Drama',['abre a porta','senta triste','leva um susto','vira monstro','caminha','30 dias depois','pausa 2s']],['Ação',['corre','luta','voa','explosão','raios','magia','todos comemoram']]].map(([g,l])=>`<optgroup label="${g}">${l.map(x=>`<option>${x}</option>`).join('')}</optgroup>`).join('');$('#menuAcao').onchange=e=>{if(!e.target.value)return;$('#inserir').onclick({target:{dataset:{v:'('+e.target.value+')'}}});e.target.value=''};
+$('#menuIlus').onchange=e=>{if(!e.target.value)return;$('#inserir').onclick({target:{dataset:{v:'MOSTRA: '+e.target.value}}});e.target.value=''};
 $('#projeto').onclick=()=>$('#dProj').showModal();$$('dialog [data-fechar]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 /* ===== Exportar ===== */
 const TIPOS=['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
@@ -220,4 +360,4 @@ $('#eCancelar').onclick=()=>{if(EXP){EXP.cancela=true;cancelaVoz=true;$('#eCance
 $('#dExp').addEventListener('cancel',e=>{if(EXP)e.preventDefault()});$('#eOutro').onclick=()=>$('#exportar').onclick();
 window.onbeforeunload=()=>EXP?true:undefined;
 document.addEventListener('keydown',e=>{if(e.code=='Space'&&!e.target.closest('input,textarea,select,button,dialog,a,video')){e.preventDefault();$('#play').click()}});
-(async()=>{$('#menuCena').innerHTML='<option value="">Cenário…</option>'+Object.values(CENARIOS).map(v=>`<option>${v[0].toLowerCase()}</option>`).join('');try{await document.fonts.load('40px "Bebas Neue"')}catch(e){}const g=await ler('projeto');await carregar(g||exemplo())})();
+(async()=>{$('#menuCena').innerHTML='<option value="">Cenário…</option>'+Object.values(CENARIOS).map(v=>`<option>${v[0].toLowerCase()}</option>`).join('');try{await document.fonts.load('40px "Bebas Neue"')}catch(e){}const g=await ler('projeto');await carregar(g||doModelo('ferida'))})();

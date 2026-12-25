@@ -28,4 +28,13 @@ As vozes são sintéticas e não imitam atores nem dubladores. Obra não oficial
 
 Baixe `estudio-de-videos.html` e abra no Chrome ou no Edge. Você escreve o roteiro, escolhe formato e estilo, cria as vozes e exporta o vídeo, em uma ou várias partes em sequência. As vozes precisam de internet na primeira vez.
 
+Serve para qualquer assunto. O botão **Modelos** traz roteiros prontos: ferida e cicatrização em gente e animais, coração, planta, sistema solar, treino, reflexão, história de monstro e filme de heróis.
+
+| No roteiro | Resultado |
+|---|---|
+| `CENA: academia` | Troca o cenário |
+| `ANA (triste): Não consegui.` | Fala com expressão |
+| `(LEO faz flexão)` | Animação com efeito sonoro |
+| `MOSTRA: inflamação` | Ilustração explicativa com legendas |
+
 O código fica em `estudio/`; `python3 estudio/montar.py` gera o arquivo único.
