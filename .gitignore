@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+filme/voz/
+filme/saida/
+.env*
