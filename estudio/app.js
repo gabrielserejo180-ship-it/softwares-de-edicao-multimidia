@@ -178,7 +178,7 @@ const chaveF=(n,t)=>n+'|'+t,chaveV=(n,t)=>{const p=pers(n);return['v1',p.voz,p.t
 const VOZ=new Map;/* chave -> {buf,env} */
 const audioDe=(n,t)=>VOZ.get('g|'+chaveF(n,t))||VOZ.get(chaveV(n,t));
 const emocao=s=>/!/.test(s)?1:/\.\.\.|…|triste|saudade|sinto muito|perd[ie]|morr/i.test(s)?-1:0;
-const SENT=[['triste',/trist|chor|saudade|sinto muito|perdi\b|morreu/i],['brava',/brav|raiva|irrit|furios|chega!|cala a boca/i],['medo',/medo|assust|socorro|cuidado!|monstro/i],['cansado',/cansad|exaust|ofegan|ufa/i],['esforco',/esfor[çc]|\bdor\b|\bai!|do[íi]/i],['feliz',/feliz|alegr|sorr|anima|consegui|oba|obrigad|haha/i],['pensando',/pens|d[úu]vida|curios|ser[áa] que|por que/i]];
+const SENT=[['triste',/trist|\bchor|saudade|sinto muito|perdi\b|morreu/i],['brava',/brav|raiva|irrit|furios|chega!|cala a boca/i],['medo',/medo|assust|socorro|cuidado!|monstro/i],['cansado',/cansad|exaust|ofegan|ufa/i],['esforco',/esfor[çc]|\bdor\b|\bai!|\bd[óo]i(?![a-zà-ú])|dolorid/i],['feliz',/feliz|alegr|sorr|\banimad|consegui|\boba\b|obrigad|haha/i],['pensando',/pens|d[úu]vida|curios|ser[áa] que|por que/i]];
 const sentir=(s,t)=>(SENT.find(x=>x[1].test(s))||SENT.find(x=>x[1].test(t))||['normal'])[0];
 function montar(i,o={}){const p=P.partes[i],R=lerRoteiro(p.texto),pl=[];let t=0;const varias=P.partes.length>1,ab=(p.nome||'').trim();
  const cart=(tipo,t1,t2,d)=>{pl.push({tipo,ini:t,fim:t+=d,t1,t2,novaCena:true})};
