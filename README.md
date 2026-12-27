@@ -36,5 +36,10 @@ Serve para qualquer assunto. O botão **Modelos** traz roteiros prontos: ferida 
 | `ANA (triste): Não consegui.` | Fala com expressão |
 | `(LEO faz flexão)` | Animação com efeito sonoro |
 | `MOSTRA: inflamação` | Ilustração explicativa com legendas |
+| `A cobra pica a perna dele.` | Texto solto: a cena certa aparece sozinha (picada, veneno, corpo, sintomas, soro) |
+| `MOSTRA: sol > água > chuva` | Sequência com setas |
+| `DESENHO pistão: <svg>…</svg>` | Desenho próprio, animado por camadas; use com `MOSTRA: pistão` |
+
+Para assuntos que o programa não desenha, **Modelos → Copiar pedido** gera um texto para o Claude ou outra IA escrever o roteiro já com os desenhos.
 
 O código fica em `estudio/`; `python3 estudio/montar.py` gera o arquivo único.
